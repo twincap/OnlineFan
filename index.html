@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>온라인 선풍기</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" data-design="aero">
+      <section class="fan-stage" aria-label="온라인 선풍기">
+        <div class="room-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="fan-unit">
+          <div class="fan-head" aria-hidden="true">
+            <div class="forward-wind">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="fan-ring">
+              <div class="fan-grille grille-a"></div>
+              <div class="fan-grille grille-b"></div>
+              <div class="fan-grille grille-c"></div>
+              <div class="fan-mesh"></div>
+              <div class="spoke spoke-vertical"></div>
+              <div class="spoke spoke-horizontal"></div>
+              <div class="fan-blades">
+                <span class="blade-slot" style="--i: 0"><span class="blade"></span></span>
+                <span class="blade-slot" style="--i: 1"><span class="blade"></span></span>
+                <span class="blade-slot" style="--i: 2"><span class="blade"></span></span>
+                <span class="blade-slot" style="--i: 3"><span class="blade"></span></span>
+                <span class="blade-slot" style="--i: 4"><span class="blade"></span></span>
+                <span class="blade-slot" style="--i: 5"><span class="blade"></span></span>
+                <span class="blade-slot" style="--i: 6"><span class="blade"></span></span>
+              </div>
+              <div class="fan-core"></div>
+            </div>
+          </div>
+
+          <div class="fan-neck" aria-hidden="true"></div>
+          <div class="fan-stand" aria-hidden="true"></div>
+          <div class="fan-base" aria-label="선풍기 받침대 조작 버튼">
+            <span class="status-dot"></span>
+            <span class="sr-only" id="powerState">꺼짐</span>
+            <span class="sr-only" id="countdown" aria-live="polite">타이머 없음</span>
+            <span class="sr-only" id="soundState">소리 꺼짐</span>
+            <button class="sound-toggle" id="soundButton" type="button" aria-label="선풍기 소리 켜기" aria-pressed="false">
+              <span class="sound-symbol" aria-hidden="true"></span>
+            </button>
+
+            <div class="button-bank primary-bank" aria-label="전원과 바람 세기">
+              <button class="push-button power-push" id="powerButton" type="button" aria-pressed="false">
+                <span class="button-top">
+                  <span class="power-symbol" aria-hidden="true"></span>
+                </span>
+                <span class="button-label">전원</span>
+              </button>
+              <button class="push-button speed-push" type="button" data-speed="1" aria-pressed="false">
+                <span class="button-top">1</span>
+                <span class="button-label">1단</span>
+              </button>
+              <button class="push-button speed-push" type="button" data-speed="2" aria-pressed="false">
+                <span class="button-top">2</span>
+                <span class="button-label">2단</span>
+              </button>
+              <button class="push-button speed-push is-selected" type="button" data-speed="3" aria-pressed="true">
+                <span class="button-top">3</span>
+                <span class="button-label">3단</span>
+              </button>
+              <button class="push-button speed-push" type="button" data-speed="4" aria-pressed="false">
+                <span class="button-top">4</span>
+                <span class="button-label">4단</span>
+              </button>
+              <button class="push-button speed-push" type="button" data-speed="5" aria-pressed="false">
+                <span class="button-top">5</span>
+                <span class="button-label">5단</span>
+              </button>
+            </div>
+
+            <div class="button-bank timer-bank" aria-label="타이머">
+              <button class="push-button timer-push is-selected" type="button" data-minutes="0" aria-pressed="true">
+                <span class="button-top">OFF</span>
+                <span class="button-label">0분</span>
+              </button>
+              <button class="push-button timer-push" type="button" data-minutes="15" aria-pressed="false">
+                <span class="button-top">15</span>
+                <span class="button-label">분</span>
+              </button>
+              <button class="push-button timer-push" type="button" data-minutes="30" aria-pressed="false">
+                <span class="button-top">30</span>
+                <span class="button-label">분</span>
+              </button>
+              <button class="push-button timer-push" type="button" data-minutes="60" aria-pressed="false">
+                <span class="button-top">60</span>
+                <span class="button-label">분</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="design-panel" aria-label="선풍기 디자인 선택">
+        <header class="design-header">
+          <p>Design</p>
+          <h1>디자인</h1>
+          <strong id="designName">에어로</strong>
+        </header>
+
+        <div class="design-list">
+          <button class="design-choice is-selected" type="button" data-design-choice="aero" aria-pressed="true">
+            <span class="design-preview swatch-aero"></span>
+            <span>에어로</span>
+          </button>
+          <button class="design-choice" type="button" data-design-choice="mono" aria-pressed="false">
+            <span class="design-preview swatch-mono"></span>
+            <span>모노</span>
+          </button>
+          <button class="design-choice" type="button" data-design-choice="sunset" aria-pressed="false">
+            <span class="design-preview swatch-sunset"></span>
+            <span>선셋</span>
+          </button>
+          <button class="design-choice" type="button" data-design-choice="forest" aria-pressed="false">
+            <span class="design-preview swatch-forest"></span>
+            <span>포레스트</span>
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
